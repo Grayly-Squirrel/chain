@@ -14,7 +14,7 @@ Host packages match CI:
 
 - **Ubuntu/Debian:** `clang`, `libclang-dev`, `protobuf-compiler`
 - **macOS (Homebrew):** `protobuf`, `llvm`, `cmake`, `openssl`. Point bindgen at Homebrew LLVM with `export LIBCLANG_PATH="$(brew --prefix llvm)/lib"`.
-- **Windows:** `protoc` and LLVM (`choco install protoc llvm`), with `LIBCLANG_PATH` set to `C:\Program Files\LLVM\bin`.
+- **Windows:** `protoc` and LLVM (`choco install protoc llvm`), with `LIBCLANG_PATH` set to `C:\Program Files\LLVM\bin` and that folder on `Path`.
 
 Formatting uses a different compiler. Nightly `rustfmt` is pinned in [`rustfmt-toolchain`](./rustfmt-toolchain) and installed by [`scripts/fmt.sh`](./scripts/fmt.sh). Full steps are in [docs/rust-setup.md](docs/rust-setup.md).
 

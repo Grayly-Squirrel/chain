@@ -71,7 +71,24 @@ choco install protoc --yes
 choco install llvm --yes
 ```
 
-Set `LIBCLANG_PATH` to `C:\Program Files\LLVM\bin`.
+The build looks for `libclang.dll` in two ways, so `C:\Program Files\LLVM\bin` has to be in both of these:
+
+- `LIBCLANG_PATH`: `clang-sys` searches it while compiling.
+- `Path`: Windows searches it when the RocksDB build script starts. Not every LLVM install adds the folder.
+
+Set `LIBCLANG_PATH` for your user account from PowerShell:
+
+```powershell
+[Environment]::SetEnvironmentVariable('LIBCLANG_PATH', 'C:\Program Files\LLVM\bin', 'User')
+```
+
+Add the folder to `Path` under **Edit environment variables for your account** in the Start menu. Then open a new terminal and check that Windows finds the DLL:
+
+```powershell
+where.exe libclang.dll
+```
+
+If the folder is missing from `Path`, `librocksdb-sys` fails with `exit code: 0xc0000135, STATUS_DLL_NOT_FOUND`.
 
 ### Nix
 
